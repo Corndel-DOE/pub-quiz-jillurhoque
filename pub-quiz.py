@@ -4,22 +4,39 @@ print("Welcome to the Pub Quiz!")
 # List of questions, options, and answers
 quiz_questions = [
     {
-        "question": "What is the capital of France?",
-        "options": ["A) London", "B) Paris", "C) Berlin", "D) Madrid"],
+        "question": "Which planet is known as the Red Planet?",
+        "options": ["A) Earth", "B) Mars", "C) Jupiter", "D) Venus"],
         "answer": "B"
     },
     {
-        "question": "What is 2 + 2?",
-        "options": ["A) 3", "B) 4", "C) 5", "D) 22"],
-        "answer": "B"
+        "question": "Who wrote 'Romeo and Juliet'?",
+        "options": ["A) Charles Dickens", "B) J.K. Rowling", "C) William Shakespeare", "D) Mark Twain"],
+        "answer": "C"
     },
-    # Learners can add more questions here following the same structure
+    {
+        "question": "What is the largest ocean on Earth?",
+        "options": ["A) Atlantic Ocean", "B) Indian Ocean", "C) Arctic Ocean", "D) Pacific Ocean"],
+        "answer": "D"
+    },
+    {
+        "question": "What is the chemical symbol for water?",
+        "options": ["A) H2O", "B) O2", "C) CO2", "D) NaCl"],
+        "answer": "A"
+    },
+    {
+        "question": "Which country is known as the Land of the Rising Sun?",
+        "options": ["A) China", "B) Japan", "C) South Korea", "D) Thailand"],
+        "answer": "B"
+    }
 ]
+
+# Initialize the score
+score = 0
 
 # Loop through each question
 for question in quiz_questions:
     # Display the question and options
-    print(question["question"])
+    print("\n" + question["question"])
     for option in question["options"]:
         print(option)
     
@@ -29,8 +46,10 @@ for question in quiz_questions:
     # Check if the answer is correct
     if user_answer == question["answer"]:
         print("Correct!")
+        score += 1  # Increment the score for a correct answer
     else:
         print(f"Wrong! The correct answer was {question['answer']}.")
 
-# Goodbye message
-print("Thanks for playing the Pub Quiz!")
+# Display the final score
+print("\nThanks for playing the Pub Quiz!")
+print(f"Your final score is: {score}/{len(quiz_questions)}")
